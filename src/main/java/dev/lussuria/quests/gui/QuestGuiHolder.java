@@ -14,7 +14,7 @@ public final class QuestGuiHolder implements InventoryHolder {
 
     public QuestGuiHolder(int page, Map<Integer, String> questSlots) {
         this.page = page;
-        this.questSlots = questSlots == null ? new HashMap<>() : new HashMap<>(questSlots);
+        this.questSlots = questSlots == null ? new HashMap<>() : questSlots;
     }
 
     @Override

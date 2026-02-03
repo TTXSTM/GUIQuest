@@ -42,8 +42,12 @@ public final class QuestGuiListener implements Listener {
         }
         String questId = holder.getQuestSlots().get(slot);
         if (questId != null) {
-            questService.setActiveQuest(player, questId);
-            questGui.open(player, holder.getPage());
+            questService.setActiveQuest(player, questId)
+                .thenRun(() -> {
+                    org.bukkit.Bukkit.getScheduler().runTask(questGui.getPlugin(), () -> {
+                        questGui.open(player, holder.getPage());
+                    });
+                });
         }
     }
 }

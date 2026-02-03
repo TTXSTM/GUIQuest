@@ -29,6 +29,10 @@ public final class QuestGui {
         this.placeholderService = placeholderService;
     }
 
+    public QuestsPlugin getPlugin() {
+        return plugin;
+    }
+
     public void open(Player player, int page) {
         questService.getData(player.getUniqueId()).thenAccept(data -> {
             Bukkit.getScheduler().runTask(plugin, () -> {

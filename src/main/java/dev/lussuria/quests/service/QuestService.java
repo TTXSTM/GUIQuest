@@ -68,12 +68,16 @@ public final class QuestService {
         return configManager.getQuests().get(id);
     }
 
-    public void setActiveQuest(Player player, String questId) {
-        getData(player.getUniqueId()).thenAccept(data -> {
+    public CompletableFuture<Void> setActiveQuest(Player player, String questId) {
+        return getData(player.getUniqueId()).thenApply(data -> {
             synchronized (data) {
                 data.setActiveQuestId(questId);
             }
-            repository.save(data);
+            repository.save(data).exceptionally(ex -> {
+                plugin.getLogger().warning("Failed to save active quest for " + player.getName() + ": " + ex.getMessage());
+                return null;
+            });
+            return null;
         });
     }
 
@@ -168,7 +172,7 @@ public final class QuestService {
         if (active != null && active.equals(quest.getId())) {
             return "In Progress";
         }
-        return "Locked";
+        return "Available";
     }
 
     public String applyQuestPlaceholders(PlayerQuestData data, QuestDefinition quest, String text) {

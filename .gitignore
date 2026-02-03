@@ -9,6 +9,9 @@ target/
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
+.idea/gradle.xml
+.idea/vcs.xml
+.idea/.name
 *.iws
 *.iml
 *.ipr
@@ -32,7 +35,6 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 .gradle/
-gradle/
 
 ### VS Code ###
 .vscode/

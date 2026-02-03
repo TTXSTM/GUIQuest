@@ -12,7 +12,7 @@ public final class MongoFutures {
 
     public static <T> CompletableFuture<T> first(Publisher<T> publisher) {
         CompletableFuture<T> future = new CompletableFuture<>();
-        publisher.subscribe(new Subscriber<>() {
+        publisher.subscribe(new Subscriber<T>() {
             private Subscription subscription;
             private T value;
 
@@ -42,7 +42,7 @@ public final class MongoFutures {
 
     public static CompletableFuture<Void> complete(Publisher<?> publisher) {
         CompletableFuture<Void> future = new CompletableFuture<>();
-        publisher.subscribe(new Subscriber<>() {
+        publisher.subscribe(new Subscriber<Object>() {
             @Override
             public void onSubscribe(Subscription subscription) {
                 subscription.request(Long.MAX_VALUE);

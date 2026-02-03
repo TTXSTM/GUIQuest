@@ -32,7 +32,20 @@ public final class MongoQuestRepository {
         @SuppressWarnings("unchecked")
         Map<String, Integer> progress = (Map<String, Integer>) document.get("progress", Map.class);
         @SuppressWarnings("unchecked")
-        Set<String> completed = (Set<String>) document.get("completed", Set.class);
+        Object completedRaw = document.get("completed");
+        Set<String> completed;
+        if (completedRaw instanceof Set<?>) {
+            completed = (Set<String>) completedRaw;
+        } else if (completedRaw instanceof java.util.Collection<?>) {
+            completed = new java.util.HashSet<>();
+            for (Object entry : (java.util.Collection<?>) completedRaw) {
+                if (entry != null) {
+                    completed.add(String.valueOf(entry));
+                }
+            }
+        } else {
+            completed = java.util.Collections.emptySet();
+        }
         String active = document.getString("active");
         return new PlayerQuestData(uuid, progress, completed, active);
     }

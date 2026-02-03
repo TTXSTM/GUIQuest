@@ -33,10 +33,7 @@ tasks {
 
     shadowJar {
         archiveClassifier.set("")
-        relocate("com.github.benmanes.caffeine", "dev.lussuria.quests.libs.caffeine")
-        relocate("org.bson", "dev.lussuria.quests.libs.bson")
-        relocate("com.mongodb", "dev.lussuria.quests.libs.mongodb")
-        relocate("org.reactivestreams", "dev.lussuria.quests.libs.reactivestreams")
+        // Relocation disabled to avoid Shadow ASM incompatibility with Java 21 bytecode.
     }
 
     build {
