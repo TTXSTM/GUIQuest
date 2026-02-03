@@ -1,0 +1,7 @@
+mongo:
+  uri: "mongodb://localhost:27017"
+  database: "quests"
+  collection: "player_quests"
+cache:
+  expire-after-minutes: 30
+  max-size: 5000

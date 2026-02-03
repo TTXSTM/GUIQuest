@@ -1,0 +1,78 @@
+quest-1:
+  id: quest-1
+  type: MINING
+  target: DIAMOND_ORE
+  required-amount: 10
+  reward-command: "eco give %player% 1000"
+  reward-items: []
+  gui-item:
+    material: DIAMOND_PICKAXE
+    name: "&b&lDiamond Miner &7(ID: #1)"
+    lore:
+      - ""
+      - "&7Goal: &fMine 10 Diamonds"
+      - "&7Progress: &e%progress%&7/&e%required% &8(%percentage%%)"
+      - ""
+      - "&7Rewards:"
+      - " &8- &a$1,000"
+      - ""
+      - "&eClick to track this quest!"
+    flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    custom-model-data: 105
+
+quest-2:
+  id: quest-2
+  type: KILLING
+  target: ZOMBIE
+  required-amount: 25
+  reward-command: "eco give %player% 500"
+  reward-items: []
+  gui-item:
+    material: IRON_SWORD
+    name: "&aZombie Hunter"
+    lore:
+      - "&7Goal: &fKill 25 Zombies"
+      - "&7Progress: &e%progress%&7/&e%required% &8(%percentage%%)"
+      - "&7Status: &f%status%"
+      - "&eClick to track this quest!"
+    flags:
+      - HIDE_ATTRIBUTES
+    custom-model-data: 0
+
+quest-3:
+  id: quest-3
+  type: RUNNING
+  target: ANY
+  required-amount: 1000
+  reward-command: "eco give %player% 250"
+  reward-items: []
+  gui-item:
+    material: LEATHER_BOOTS
+    name: "&eMarathon Runner"
+    lore:
+      - "&7Goal: &fRun 1000 blocks"
+      - "&7Progress: &e%progress%&7/&e%required% &8(%percentage%%)"
+      - "&7Status: &f%status%"
+      - "&eClick to track this quest!"
+    flags: []
+    custom-model-data: 0
+
+quest-4:
+  id: quest-4
+  type: EXPLORING
+  target: PLAINS
+  required-amount: 5
+  reward-command: "eco give %player% 250"
+  reward-items: []
+  gui-item:
+    material: COMPASS
+    name: "&dExplorer"
+    lore:
+      - "&7Goal: &fEnter Plains biome 5 times"
+      - "&7Progress: &e%progress%&7/&e%required% &8(%percentage%%)"
+      - "&7Status: &f%status%"
+      - "&eClick to track this quest!"
+    flags: []
+    custom-model-data: 0

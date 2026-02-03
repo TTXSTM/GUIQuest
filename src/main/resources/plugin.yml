@@ -1,0 +1,17 @@
+name: Quests
+main: dev.lussuria.quests.QuestsPlugin
+version: ${version}
+api-version: "1.21"
+softdepend: [PlaceholderAPI]
+authors: [lussuria]
+commands:
+  quests:
+    description: Open quests GUI.
+    usage: /quests
+  questadmin:
+    description: Quests admin commands.
+    usage: /questadmin <setprogress|reset|reload>
+permissions:
+  quests.admin:
+    description: Access to quest admin commands.
+    default: op
