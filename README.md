@@ -12,14 +12,15 @@ Paper 1.21.8 quests plugin with MongoDB async persistence, paginated GUI, and Pl
 Internal GUI placeholders:
 1. `%progress%`
 1. `%required%`
-1. `%percentage%` (numeric 0-100)
+1. `%percentage%` (progress bar, e.g. `■■■■■□□□□□`)
 1. `%status%` (`Completed`, `In Progress`, `Locked`)
 
 PlaceholderAPI expansion (identifier: `quests`):
 1. `%quests_completed_total%`
 1. `%quests_progress_<id>%` (also supports `%quests_progress<id>%` where the param is `progress<id>`)
 
-Note: PlaceholderAPI requires an underscore between identifier and params.
+PlaceholderAPI expansion (identifier: `questsprogress`):
+1. `%questsprogress<id>%`
 
 ## Assumptions
 1. `RUNNING` increments by block-to-block distance (whole blocks).

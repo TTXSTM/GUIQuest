@@ -16,6 +16,7 @@ import dev.lussuria.quests.listener.MiningListener;
 import dev.lussuria.quests.listener.PlayerDataListener;
 import dev.lussuria.quests.listener.RunningListener;
 import dev.lussuria.quests.papi.QuestsPlaceholderExpansion;
+import dev.lussuria.quests.papi.QuestsProgressPlaceholderExpansion;
 import dev.lussuria.quests.service.QuestService;
 import dev.lussuria.quests.util.PlaceholderService;
 import org.bson.Document;
@@ -29,6 +30,7 @@ public final class QuestsPlugin extends JavaPlugin {
     private QuestService questService;
     private QuestGui questGui;
     private QuestsPlaceholderExpansion placeholderExpansion;
+    private QuestsProgressPlaceholderExpansion progressExpansion;
 
     @Override
     public void onEnable() {
@@ -102,6 +104,12 @@ public final class QuestsPlugin extends JavaPlugin {
             }
             if (!placeholderExpansion.isRegistered()) {
                 placeholderExpansion.register();
+            }
+            if (progressExpansion == null) {
+                progressExpansion = new QuestsProgressPlaceholderExpansion(this, questService);
+            }
+            if (!progressExpansion.isRegistered()) {
+                progressExpansion.register();
             }
         }
     }
